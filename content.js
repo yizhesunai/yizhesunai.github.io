@@ -25,7 +25,7 @@ if (staticPage && (options.has('lang') || options.has('cv'))) {
   location.replace(target.href);
 }
 const profile = {
-  email: 'suzhelearning@outlook.com',
+  email: 'yizhe.sun.ai@gmail.com',
   github: 'https://github.com/yizhesunai',
   role: t('Algorithm Engineer', '算法工程师'),
   company: 'Current Robotics',
