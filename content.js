@@ -1,7 +1,29 @@
 // Edit the two languages together. The file works without a web server.
 const options = new URLSearchParams(location.search);
-const zh = options.get('lang') === 'zh';
+// In the Pages build each language has its own HTML. Local source files
+// continue to work directly from disk with the original query parameters.
+const staticPage = document.documentElement.dataset.page;
+const zh = staticPage ? document.documentElement.lang.startsWith('zh') : options.get('lang') === 'zh';
 const t = (english, chinese) => zh ? chinese : english;
+function pageUrl(page, chinese=zh) {
+  if (!staticPage) {
+    const file=page==='cv'?'index':page;
+    return file+'.html?lang='+(chinese?'zh':'en')+(page==='cv'?'&cv':'');
+  }
+  if (page==='index') return chinese?'zh.html':(location.protocol==='file:'?'index.html':'./');
+  return page+(chinese?'-zh':'')+'.html';
+}
+// Preserve old links, including the two CV variants, project anchors and video IDs.
+if (staticPage && (options.has('lang') || options.has('cv'))) {
+  const lang=options.has('lang')?options.get('lang')==='zh':zh;
+  const page=staticPage==='index'&&options.has('cv')?'cv':staticPage;
+  const target=new URL(pageUrl(page,lang),location.href);
+  const remaining=new URLSearchParams(options);
+  remaining.delete('lang');remaining.delete('cv');
+  target.search=remaining.toString();
+  target.hash=location.hash;
+  location.replace(target.href);
+}
 const profile = {
   email: 'suzhelearning@outlook.com',
   github: 'https://github.com/yizhesunai',
@@ -10,8 +32,8 @@ const profile = {
   bio: [
     t('I study how humanoid robots learn from human demonstrations. My work focuses on dexterous manipulation, from tracking finger motion to testing grasps on real robots.',
       '我研究人形机器人如何从人的示范中学习。现在，我主要关注灵巧操作，从追踪手指运动到在真机上验证抓取效果。'),
-    t('At the Midea Group AI Research Institute, I worked on whole-body teleoperation and co-authored <a href="humanoidexo.html?lang=en">HumanoidExo</a>.',
-      '此前，我在美的集团 AI 研究院研究人形机器人的全身遥操作，是 <a href="humanoidexo.html?lang=zh">HumanoidExo</a> 论文的作者之一。')
+    t(`At the Midea Group AI Research Institute, I worked on whole-body teleoperation and co-authored <a href="${pageUrl('humanoidexo')}">HumanoidExo</a>.`,
+      `此前，我在美的集团 AI 研究院研究人形机器人的全身遥操作，是 <a href="${pageUrl('humanoidexo')}">HumanoidExo</a> 论文的作者之一。`)
   ]
 };
 
@@ -52,7 +74,7 @@ const papers = [
 const projects = [
   {
     video: '09', name: 'HumanoidExo', meta: t('Midea Group AI Research Institute · 2025','美的集团 AI 研究院 · 2025'),
-    page: 'humanoidexo.html?lang=' + t('en','zh'),
+    page: pageUrl('humanoidexo'),
     summary: t('We used a wearable exoskeleton to teach humanoid robots whole-body tasks. I built the G1 teleoperation system and deployed a policy for loading laundry.',
       '我们用可穿戴外骨骼采集示教，让人形机器人学习全身操作。我搭建了宇树 G1 全身遥操作系统，并在真机上部署了衣物装载策略。'),
     text: t('I worked on whole-body teleoperation and trained and deployed a vision-language-action policy on the Unitree G1. Our team tested how the robot handles tasks such as walking up to a table, picking up toys and loading laundry.',
@@ -60,7 +82,7 @@ const projects = [
   },
   {
     video: 'dac', name: clips.dac[0], meta: t('TUST · Design and Construction · 2022–23','天津科技大学 · 设计与建造 · 2022–23'),
-    page: 'assembly.html?lang=' + t('en','zh'),
+    page: pageUrl('assembly'),
     summary: t('Our two-station prototype sorts parts by pattern and color before pressing them into place. I designed the STM32 board and wrote the firmware that controls the slide and pneumatic cylinders.',
       '团队制作的双工位样机按图案和颜色分拣工件，再完成压装。我设计了 STM32 控制板，并编写了控制滑台和气缸的程序。'),
     text: t('Our two-station prototype sorts parts by pattern and color, then presses them into place. I designed and soldered the STM32 board, programmed the slide and pneumatic cylinders in C, and connected the board to the vision software.',

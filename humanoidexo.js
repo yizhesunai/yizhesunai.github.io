@@ -1,6 +1,6 @@
 const paper=papers.find(p=>p.id==='humanoidexo');
 const project=projects.find(p=>p.name==='HumanoidExo');
-const home='index.html?lang='+t('en','zh')+'#projects';
+const home=pageUrl('index')+'#projects';
 const contributions=[
   [t('Whole-body teleoperation','全身遥操作'),
    t('I built a Meta Quest 3S teleoperation system for the Unitree G1. I used it to collect demonstrations of how to lower the torso, reach into a basket and move a garment into the washer.',
@@ -41,9 +41,9 @@ function resultChart(){
   </div>`;
 }
 document.documentElement.lang=t('en','zh-CN');
-document.title=project.name+' · Yizhe Sun';
-document.body.innerHTML=`
-  ${projectHeader(home,'humanoidexo.html?lang='+t('zh','en'))}
+if(!staticPage)document.title=project.name+' · Yizhe Sun';
+if(!document.body.querySelector('main'))document.body.innerHTML=`
+  ${projectHeader(home,pageUrl('humanoidexo',!zh))}
   <main class="wrap exo">
     <div class="project-title">
       <div class="venue">${project.meta} &nbsp; / &nbsp; ${paper.venue}</div>
@@ -62,7 +62,7 @@ document.body.innerHTML=`
         <ol>${contributions.map(([heading,copy])=>`<li><h3>${heading}</h3><p>${copy}</p></li>`).join('')}</ol>
       </div>
       <div class="gallery">
-        <video id="player" controls playsinline muted preload="metadata"></video>
+        <video id="player" controls playsinline muted preload="metadata" poster="media/17.jpg" aria-label="${clips['17'][0]}"></video>
         <div class="caption"><strong id="playing" aria-live="polite"></strong><a href="${paper.project}" ${external}>${t('Team demo','团队演示')} ↗</a></div>
         <div class="strip">${mainClips.map(clipButton).join('')}</div>
         <details class="more">
@@ -120,7 +120,9 @@ function selectClip(key,time=0,play=true){
   $('#playing').textContent=[name,duration,speed].filter(Boolean).join(' · ');
   $$('[data-clip]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.clip===key)));
   if(remaining.includes(key))$('.more').open=true;
-  $('.language').href='humanoidexo.html?lang='+t('zh','en')+'&clip='+key;
+  const nextLang=new URL(pageUrl('humanoidexo',!zh),location.href);
+  if(key!=='17')nextLang.searchParams.set('clip',key);
+  $('.language').href=nextLang.href;
   if(time)player.currentTime=time;
   if(play){
     player.play().catch(()=>{ /* Native controls allow manual playback. */ });

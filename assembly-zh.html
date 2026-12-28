@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-page="assembly">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>视觉引导智能装配台｜孙祎喆（Yizhe Sun）</title>
+  <meta name="description" content="孙祎喆在天津科技大学的双工位智能装配台项目，包含机械设计、STM32 控制板、嵌入式程序、视觉识别联调及装配演示。">
+  <link rel="canonical" href="https://yizhesunai.github.io/assembly-zh.html">
+  <link rel="alternate" hreflang="en" href="https://yizhesunai.github.io/assembly.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yizhesunai.github.io/assembly-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhesunai.github.io/assembly.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yizhe Sun">
+  <meta property="og:title" content="视觉引导智能装配台｜孙祎喆（Yizhe Sun）">
+  <meta property="og:description" content="孙祎喆在天津科技大学的双工位智能装配台项目，包含机械设计、STM32 控制板、嵌入式程序、视觉识别联调及装配演示。">
+  <meta property="og:url" content="https://yizhesunai.github.io/assembly-zh.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://yizhesunai.github.io/media/dac-team.jpg">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="sun.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assembly.css">
+  <script src="content.js" defer></script>
+  <script src="ui.js" defer></script>
+  <script src="assembly.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="zh.html"><img src="sun.svg" alt="">Yizhe Sun</a>
+    <a class="back" href="zh.html#projects"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>返回项目</a>
+    <div class="tools">
+      <a class="language" href="assembly.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+      <button id="theme"></button>
+    </div>
+  </div></header>
+  <main class="wrap assembly">
+    <div class="project-title">
+      <div class="venue">天津科技大学 · 设计与建造 · 2022–23</div>
+      <h1>视觉引导智能装配台</h1>
+    </div>
+    <section id="prototype">
+      <div>
+        <video id="demo" src="media/dac-team.mp4" poster="media/dac-team.jpg" controls playsinline muted preload="metadata" aria-label="视觉引导智能装配台"></video>
+        <div class="chapters"><button data-time="0"><span>0:00</span>样机</button><button data-time="10"><span>0:10</span>视觉识别</button><button data-time="29"><span>0:29</span>串口通信</button><button data-time="47"><span>0:47</span>送料与压装</button></div>
+      </div>
+      <div class="overview">
+        <p>我们做了一台双工位装配样机。相机识别托盘上的工件后，上位机通过串口发出指令，STM32 控制滑台送料，再协调气缸完成翻转、压装和换位。</p>
+        <h3>我的工作</h3>
+        <p>我参与了机械建模和加工图绘制，设计并焊接 STM32 控制板，用 C 编写嵌入式程序。我先用板载按键逐个测试执行机构，再通过串口与团队的视觉上位机联调。</p>
+        <div class="jump-links">
+          <a class="action" href="#hardware">硬件成果<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+          <a class="action" href="#software">软件成果<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+          <a class="action" href="#simulation">动作演示<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="hardware">
+      <h2>硬件成果</h2>
+      <h3>从图纸到可运行的样机</h3>
+      <p>我负责底板和两种工件的图纸。样机上，步进电机通过丝杠带动滑台。滑台触发限位开关后停止，气缸推动齿条，带动齿轮将托盘翻转至夹具上方。</p>
+      <div class="exhibits mechanical"><figure><button type="button" data-image="0" aria-label="放大查看 · 机械设计">
+    <img src="media/dac-design.jpg" alt="机械设计" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>机械设计</strong>滑台、翻转托盘和压装机构的三维设计。</figcaption></figure><figure><button type="button" data-image="1" aria-label="放大查看 · 气动机构">
+    <img src="media/dac-prototype.jpg" alt="气动机构" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>气动机构</strong>底板上安装的调压装置、气管和阀组。</figcaption></figure><figure><button type="button" data-image="2" aria-label="放大查看 · 实机压装">
+    <img src="media/dac-press.jpg" alt="实机压装" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>实机压装</strong>红色托盘翻转到位，压杆穿过托盘孔下压。</figcaption></figure></div>
+      <h3>STM32 控制板</h3>
+      <p>我绘制原理图、完成 PCB 布线，并焊接和测试控制板。第一版使用继电器。第二版设计采用四路 MOS 开关控制气阀，另设步进电机驱动电路。</p>
+      <div class="exhibits boards"><figure><button type="button" data-image="6" aria-label="放大查看 · 第一版控制板实物">
+    <img src="media/dac-board.jpg" alt="第一版控制板实物" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>第一版控制板实物</strong>第一版控制板上的步进驱动模块与继电器。</figcaption></figure><figure><button type="button" data-image="3" aria-label="放大查看 · 第二版电路原理图">
+    <img src="media/dac-circuit.png" alt="第二版电路原理图" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>第二版电路原理图</strong>稳压电源、步进电机驱动和四路 MOS 开关。</figcaption></figure><figure><button type="button" data-image="4" aria-label="放大查看 · 第二版 PCB 布线">
+    <img src="media/dac-pcb.png" alt="第二版 PCB 布线" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>第二版 PCB 布线</strong>主控、驱动电路与接线端子之间的走线。</figcaption></figure><figure><button type="button" data-image="5" aria-label="放大查看 · 第二版控制板设计">
+    <img src="media/dac-board-model.png" alt="第二版控制板设计" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>第二版控制板设计</strong>主控芯片、按键和四路输出端子的布局。</figcaption></figure></div>
+    </section>
+    <section id="software">
+      <h2>软件成果</h2>
+      <h3>视觉识别与串口通信</h3>
+      <p>团队用 PyQt 开发了相机检测与串口控制界面。我编写下位机串口程序，并配合上位机联调。这次演示中，软件识别出蓝色工件，随后提示已向控制板发送信号。</p>
+      <div class="software-grid">
+        <div class="exhibits screens"><figure><button type="button" data-image="7" aria-label="放大查看 · 上位机主界面">
+    <img src="media/dac-ui.png" alt="上位机主界面" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>上位机主界面</strong>操作员可以启动相机检测并打开串口。</figcaption></figure><figure><button type="button" data-image="8" aria-label="放大查看 · 识别与指令发送">
+    <img src="media/dac-detection.png" alt="识别与指令发送" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>识别与指令发送</strong>相机框出蓝色工件，状态栏提示已向下位机发送信号。</figcaption></figure></div>
+        <div class="firmware"><h3>STM32 嵌入式程序</h3>
+          <div class="meta">STM32F103C8 · C · USART1 · 9600 baud</div>
+          <dl><div><dt><code>0x01</code>复位</dt><dd>前进至限位开关，再反向退回原点。</dd></div><div><dt><code>0x02</code>停止送料</dt><dd>关闭步进电机的脉冲输出。</dd></div><div><dt><code>0x03</code>装配</dt><dd>送料至限位，依次执行翻转、下压、回撤和换位。</dd></div></dl>
+          <details>
+            <summary>查看固件代码片段</summary>
+            <pre lang="en">PWM_OFF();
+qigang_state(ZHIXIAN,ON);
+Delay_s(3);
+qigang_state(CHONGYA,ON);
+Delay_s(3);
+qigang_state(CHONGYA,OFF);
+Delay_s(1);
+qigang_state(ZHIXIAN,OFF);
+Delay_s(1);
+qigang_state(XUANZHUAN,ON);
+Delay_s(3);
+qigang_state(XUANZHUAN,OFF);</pre>
+            <small>节选自 qigang.c 的 task()。延时表示阀门指令之间的间隔。</small>
+          </details>
+        </div>
+      </div>
+      <div class="jump-links evidence">
+        <button class="action" data-seek="29"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg> 0:29 · 查看指令发送</button>
+        <button class="action" data-seek="47"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg> 0:47 · 查看实机执行</button>
+      </div>
+    </section>
+    <section id="simulation">
+  <h2>装配过程演示</h2>
+  <p>留意蓝色工件如何随托盘翻转，再由压杆压入夹具。拖动模型可以改变视角，点击下方的步骤可以单独查看每个动作。</p>
+  <p class="visual-note">实机视频拍摄于课程项目期间。三维演示是后来为说明画面中不易看清的动作而补做的，尺寸和时序仅供示意。</p>
+  <div class="sim-toolbar">
+    <div role="group" aria-label="装配演示视图"><button data-mode="0" aria-pressed="false">实机对照</button><button data-mode="1" aria-pressed="false">整机动作</button></div>
+    <a id="open-lab" target="_blank" rel="noopener noreferrer">独立查看 ↗</a>
+  </div>
+  <div id="sim-frames"></div>
+</section>
+  </main>
+  <dialog id="gallery" aria-labelledby="image-name">
+    <div class="dialog-head"><h3 id="image-name"></h3><span id="image-index"></span><button id="close" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+    <img id="large-image" alt="">
+    <div class="gallery-controls">
+      <button id="previous" aria-label="上一张"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+      <p id="image-caption" aria-live="polite"></p>
+      <button id="next" aria-label="下一张"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </dialog>
+  <footer class="wrap project-footer">
+    <a href="zh.html#projects"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>全部项目</a>
+    <a href="humanoidexo-zh.html">HumanoidExo<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <a href="#">回到顶部<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </footer>
+</body>
+</html>

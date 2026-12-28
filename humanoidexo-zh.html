@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN" data-page="humanoidexo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HumanoidExo 人形机器人全身操作｜孙祎喆（Yizhe Sun）</title>
+  <meta name="description" content="孙祎喆参与 HumanoidExo 的工作，包括搭建宇树 G1 全身遥操作系统、外骨骼示教采集与策略部署。查看 ICRA 2026 论文和团队实验结果。">
+  <link rel="canonical" href="https://yizhesunai.github.io/humanoidexo-zh.html">
+  <link rel="alternate" hreflang="en" href="https://yizhesunai.github.io/humanoidexo.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yizhesunai.github.io/humanoidexo-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhesunai.github.io/humanoidexo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yizhe Sun">
+  <meta property="og:title" content="HumanoidExo 人形机器人全身操作｜孙祎喆（Yizhe Sun）">
+  <meta property="og:description" content="孙祎喆参与 HumanoidExo 的工作，包括搭建宇树 G1 全身遥操作系统、外骨骼示教采集与策略部署。查看 ICRA 2026 论文和团队实验结果。">
+  <meta property="og:url" content="https://yizhesunai.github.io/humanoidexo-zh.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://yizhesunai.github.io/media/17.jpg">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="sun.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="humanoidexo.css">
+  <script src="content.js" defer></script>
+  <script src="ui.js" defer></script>
+  <script src="humanoidexo.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="zh.html"><img src="sun.svg" alt="">Yizhe Sun</a>
+    <a class="back" href="zh.html#projects"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>返回项目</a>
+    <div class="tools">
+      <a class="language" href="humanoidexo.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>EN</a>
+      <button id="theme"></button>
+    </div>
+  </div></header>
+  <main class="wrap exo">
+    <div class="project-title">
+      <div class="venue">美的集团 AI 研究院 · 2025 &nbsp; / &nbsp; ICRA 2026</div>
+      <div class="title-line"><h1>HumanoidExo</h1>
+        <div class="links">
+          <a href="https://arxiv.org/abs/2510.03022" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M8.5 12h7m-7 4h5"/></svg>论文</a>
+          <a href="https://humanoid-exo.github.io/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>项目官网</a>
+        </div>
+      </div>
+      <p>只有少量真机示教，怎样让人形机器人学会把衣物放进洗衣机？我们用可穿戴外骨骼直接记录人的动作，补充训练所需的示教。</p>
+    </div>
+    <section class="story" id="work">
+      <div class="contributions">
+        <h2>我的工作</h2>
+        <ol><li><h3>全身遥操作</h3><p>我用 Meta Quest 3S 搭建了宇树 G1 全身遥操作系统，采集机器人降低身体重心、伸手探入衣篮、将衣物送进洗衣机的连续动作。</p></li><li><h3>外骨骼示教采集</h3><p>我参与了可穿戴外骨骼系统的研发和全身操作策略的真机验证。团队把穿戴者躯干、上肢和下肢的动作转换为可用于训练的示教数据。</p></li><li><h3>策略训练与部署</h3><p>我整理示教数据，训练视觉语言动作策略，并把推理程序部署到 G1 上。我在真实洗衣机场景中测试衣物取放，观察抓取后衣物形状变化对操作的影响。</p></li></ol>
+      </div>
+      <div class="gallery">
+        <video id="player" controls playsinline muted preload="metadata" poster="media/17.jpg" aria-label="家庭场景装载衣物"></video>
+        <div class="caption"><strong id="playing" aria-live="polite"></strong><a href="https://humanoid-exo.github.io/" target="_blank" rel="noopener noreferrer">团队演示 ↗</a></div>
+        <div class="strip"><button data-clip="17" aria-label="家庭场景装载衣物 · 0:38" title="家庭场景装载衣物">
+    <img src="media/17.jpg" alt=""><span>装载衣物</span></button><button data-clip="07" aria-label="动作采集与真机回放 · 0:18" title="动作采集与真机回放">
+    <img src="media/07.jpg" alt=""><span>真机回放</span></button><button data-clip="04" aria-label="穿戴外骨骼采集动作 · 0:07" title="穿戴外骨骼采集动作">
+    <img src="media/04.jpg" alt=""><span>动作采集</span></button><button data-clip="18" aria-label="连续装载与自主纠错 · 0:57" title="连续装载与自主纠错">
+    <img src="media/18.jpg" alt=""><span>自主纠错</span></button></div>
+        <details class="more">
+          <summary>更多团队演示 (7) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="extra"><button data-clip="20" aria-label="双手折叠 T 恤 · 0:45" title="双手折叠 T 恤">
+    <img src="media/20.jpg" alt=""><span>双手折叠 T 恤</span></button><button data-clip="15" aria-label="行走 8 米后抓放玩具 · 0:11" title="行走 8 米后抓放玩具">
+    <img src="media/15.jpg" alt=""><span>行走 8 米后抓放玩具</span></button><button data-clip="09" aria-label="抓放未见过的瓶子 · 0:08" title="抓放未见过的瓶子">
+    <img src="media/09.jpg" alt=""><span>抓放未见过的瓶子</span></button><button data-clip="08" aria-label="桌面玩具抓放 · 0:17" title="桌面玩具抓放">
+    <img src="media/08.jpg" alt=""><span>桌面玩具抓放</span></button><button data-clip="16" aria-label="受干扰后恢复操作 · 0:27" title="受干扰后恢复操作">
+    <img src="media/16.jpg" alt=""><span>受干扰后恢复操作</span></button><button data-clip="19" aria-label="户外自主行走 · 0:11" title="户外自主行走">
+    <img src="media/19.jpg" alt=""><span>户外自主行走</span></button><button data-clip="01" aria-label="项目集锦 · 0:11" title="项目集锦">
+    <img src="media/01.jpg" alt=""><span>项目集锦</span></button></div>
+        </details>
+      </div>
+    </section>
+    <section id="laundry">
+      <h2>G1 衣物装载实验</h2>
+      <div class="results">
+        <div class="observation">
+          <h3>我的观察</h3>
+          <p>G1 俯身时视野会改变，洗衣机舱门可能挡住部分衣物。抓起衣角后，其余布料的位置也会跟着变化，下一次落手的位置就很难预判。</p>
+          <p>在训练中见过的衣物上，混合示教和 200 条真机示教的成功率同为 80%。换成未见过的衣物，混合示教低了 5 个百分点。这让我想进一步弄清，哪些手与衣物的接触动作最值得用真机采集。</p>
+          <button class="action" id="recovery"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg>查看 0:39 处的自主纠错</button>
+        </div>
+        <div class="evidence">
+          <div class="result-head">
+            <h3 id="result-title">团队实验结果 · 真机任务成功率</h3>
+            <div role="group" aria-label="结果展示方式">
+              <button aria-pressed="true" aria-controls="result-chart">图表</button>
+              <button aria-pressed="false" aria-controls="result-table">表格</button>
+            </div>
+          </div>
+          <div id="result-chart">
+    <div class="legend" aria-hidden="true"><span>训练中见过</span><span>训练中未见过</span></div>
+    <ul><li>
+      <div>5 条真机示教</div>
+      <div class="bar-line">
+        <span class="visually-hidden">训练中见过</span>
+        <div class="rail" aria-hidden="true"><i style="width:5%"></i></div>
+        <strong>5%</strong>
+      </div><div class="bar-line">
+        <span class="visually-hidden">训练中未见过</span>
+        <div class="rail" aria-hidden="true"><i style="width:5%"></i></div>
+        <strong>5%</strong>
+      </div>
+    </li><li>
+      <div>5 条真机示教 + 195 条外骨骼示教</div>
+      <div class="bar-line">
+        <span class="visually-hidden">训练中见过</span>
+        <div class="rail" aria-hidden="true"><i style="width:80%"></i></div>
+        <strong>80%</strong>
+      </div><div class="bar-line">
+        <span class="visually-hidden">训练中未见过</span>
+        <div class="rail" aria-hidden="true"><i style="width:75%"></i></div>
+        <strong>75%</strong>
+      </div>
+    </li><li>
+      <div>200 条真机示教</div>
+      <div class="bar-line">
+        <span class="visually-hidden">训练中见过</span>
+        <div class="rail" aria-hidden="true"><i style="width:80%"></i></div>
+        <strong>80%</strong>
+      </div><div class="bar-line">
+        <span class="visually-hidden">训练中未见过</span>
+        <div class="rail" aria-hidden="true"><i style="width:80%"></i></div>
+        <strong>80%</strong>
+      </div>
+    </li></ul>
+  </div>
+          <table id="result-table" aria-labelledby="result-title" hidden>
+            <thead><tr><th scope="colgroup" colspan="2">训练示教数量</th><th scope="colgroup" colspan="2">测试衣物</th></tr>
+            <tr><th scope="col">真机</th><th scope="col">外骨骼</th><th scope="col">见过</th><th scope="col">未见过</th></tr></thead>
+            <tbody><tr><td>5</td><td>0</td><td>5%</td><td>5%</td></tr><tr><td>5</td><td>195</td><td>80%</td><td>75%</td></tr><tr><td>200</td><td>0</td><td>80%</td><td>80%</td></tr></tbody>
+          </table>
+          <a class="source" href="https://arxiv.org/pdf/2510.03022#page=8" target="_blank" rel="noopener noreferrer">HumanoidExo · 第 8 页，表 1 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap project-footer">
+    <a href="zh.html#projects"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>全部项目</a>
+    <a href="assembly-zh.html">视觉引导智能装配台<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <a href="#">回到顶部<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </footer>
+</body>
+</html>

@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="humanoidexo">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>HumanoidExo · Yizhe Sun</title>
-  <meta name="description" content="Yizhe Sun’s work on whole-body teleoperation, demonstration collection and policy deployment on the Unitree G1.">
+  <title>HumanoidExo · Yizhe Sun (孙祎喆) | ICRA 2026</title>
+  <meta name="description" content="Yizhe Sun’s work on HumanoidExo at Midea Group AI Research Institute. Whole-body teleoperation, exoskeleton demonstrations and policy deployment on the Unitree G1.">
+  <link rel="canonical" href="https://yizhesunai.github.io/humanoidexo.html">
+  <link rel="alternate" hreflang="en" href="https://yizhesunai.github.io/humanoidexo.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yizhesunai.github.io/humanoidexo-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhesunai.github.io/humanoidexo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yizhe Sun">
+  <meta property="og:title" content="HumanoidExo · Yizhe Sun (孙祎喆) | ICRA 2026">
+  <meta property="og:description" content="Yizhe Sun’s work on HumanoidExo at Midea Group AI Research Institute. Whole-body teleoperation, exoskeleton demonstrations and policy deployment on the Unitree G1.">
+  <meta property="og:url" content="https://yizhesunai.github.io/humanoidexo.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://yizhesunai.github.io/media/17.jpg">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="sun.svg">
   <link rel="stylesheet" href="style.css">
@@ -14,6 +25,119 @@
   <script src="humanoidexo.js" defer></script>
 </head>
 <body>
-  <noscript>请启用 JavaScript 以查看项目。 Please enable JavaScript to view this project.</noscript>
+  <header><div class="wrap bar">
+    <a class="brand" href="./"><img src="sun.svg" alt="">Yizhe Sun</a>
+    <a class="back" href="./#projects"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Projects</a>
+    <div class="tools">
+      <a class="language" href="humanoidexo-zh.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>中文</a>
+      <button id="theme"></button>
+    </div>
+  </div></header>
+  <main class="wrap exo">
+    <div class="project-title">
+      <div class="venue">Midea Group AI Research Institute · 2025 &nbsp; / &nbsp; ICRA 2026</div>
+      <div class="title-line"><h1>HumanoidExo</h1>
+        <div class="links">
+          <a href="https://arxiv.org/abs/2510.03022" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M8.5 12h7m-7 4h5"/></svg>Paper</a>
+          <a href="https://humanoid-exo.github.io/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>Project website</a>
+        </div>
+      </div>
+      <p>How can a humanoid learn to load a washing machine with only a few demonstrations on the robot? We used a wearable exoskeleton to collect the rest directly from people.</p>
+    </div>
+    <section class="story" id="work">
+      <div class="contributions">
+        <h2>My contributions</h2>
+        <ol><li><h3>Whole-body teleoperation</h3><p>I built a Meta Quest 3S teleoperation system for the Unitree G1. I used it to collect demonstrations of how to lower the torso, reach into a basket and move a garment into the washer.</p></li><li><h3>Exoskeleton demonstrations</h3><p>I helped develop the wearable system and validate whole-body policies on the robot. Our team converted recordings of the operator’s torso, arm and leg movements into demonstrations for training.</p></li><li><h3>Training and deployment</h3><p>I prepared the demonstration data, trained a vision-language-action policy and deployed it on the G1. In the laundry task, I tested the policy with real garments that changed shape as the robot grasped them.</p></li></ol>
+      </div>
+      <div class="gallery">
+        <video id="player" controls playsinline muted preload="metadata" poster="media/17.jpg" aria-label="Loading a washing machine"></video>
+        <div class="caption"><strong id="playing" aria-live="polite"></strong><a href="https://humanoid-exo.github.io/" target="_blank" rel="noopener noreferrer">Team demo ↗</a></div>
+        <div class="strip"><button data-clip="17" aria-label="Loading a washing machine · 0:38" title="Loading a washing machine">
+    <img src="media/17.jpg" alt=""><span>Laundry</span></button><button data-clip="07" aria-label="Demonstration and replay · 0:18" title="Demonstration and replay">
+    <img src="media/07.jpg" alt=""><span>Replay</span></button><button data-clip="04" aria-label="Exoskeleton data collection · 0:07" title="Exoskeleton data collection">
+    <img src="media/04.jpg" alt=""><span>Capture</span></button><button data-clip="18" aria-label="Laundry with error recovery · 0:57" title="Laundry with error recovery">
+    <img src="media/18.jpg" alt=""><span>Recovery</span></button></div>
+        <details class="more">
+          <summary>More team demos (7) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="extra"><button data-clip="20" aria-label="Bimanual T-shirt folding · 0:45" title="Bimanual T-shirt folding">
+    <img src="media/20.jpg" alt=""><span>Bimanual T-shirt folding</span></button><button data-clip="15" aria-label="Walk 8 m, then pick and place · 0:11" title="Walk 8 m, then pick and place">
+    <img src="media/15.jpg" alt=""><span>Walk 8 m, then pick and place</span></button><button data-clip="09" aria-label="Picking up an unfamiliar bottle · 0:08" title="Picking up an unfamiliar bottle">
+    <img src="media/09.jpg" alt=""><span>Picking up an unfamiliar bottle</span></button><button data-clip="08" aria-label="Tabletop pick and place · 0:17" title="Tabletop pick and place">
+    <img src="media/08.jpg" alt=""><span>Tabletop pick and place</span></button><button data-clip="16" aria-label="Recovery after a disturbance · 0:27" title="Recovery after a disturbance">
+    <img src="media/16.jpg" alt=""><span>Recovery after a disturbance</span></button><button data-clip="19" aria-label="Outdoor walking · 0:11" title="Outdoor walking">
+    <img src="media/19.jpg" alt=""><span>Outdoor walking</span></button><button data-clip="01" aria-label="Project highlights · 0:11" title="Project highlights">
+    <img src="media/01.jpg" alt=""><span>Project highlights</span></button></div>
+        </details>
+      </div>
+    </section>
+    <section id="laundry">
+      <h2>Laundry loading on the G1</h2>
+      <div class="results">
+        <div class="observation">
+          <h3>What I learned</h3>
+          <p>When the G1 leans forward, its view changes and the washer door can hide part of a garment. Pulling one corner changes where the rest of the fabric lies. That makes the next grasp hard to predict.</p>
+          <p>On familiar garments, the mixed dataset matched the 80% success rate of 200 robot demonstrations. On unseen garments, it fell five percentage points short. I want to understand which hand–fabric contacts are worth recording on the robot itself.</p>
+          <button class="action" id="recovery"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg>Watch the recovery at 0:39</button>
+        </div>
+        <div class="evidence">
+          <div class="result-head">
+            <h3 id="result-title">Team results · Real-robot success rates</h3>
+            <div role="group" aria-label="Results format">
+              <button aria-pressed="true" aria-controls="result-chart">Chart</button>
+              <button aria-pressed="false" aria-controls="result-table">Table</button>
+            </div>
+          </div>
+          <div id="result-chart">
+    <div class="legend" aria-hidden="true"><span>Seen garments</span><span>Unseen garments</span></div>
+    <ul><li>
+      <div>5 robot demos</div>
+      <div class="bar-line">
+        <span class="visually-hidden">Seen garments</span>
+        <div class="rail" aria-hidden="true"><i style="width:5%"></i></div>
+        <strong>5%</strong>
+      </div><div class="bar-line">
+        <span class="visually-hidden">Unseen garments</span>
+        <div class="rail" aria-hidden="true"><i style="width:5%"></i></div>
+        <strong>5%</strong>
+      </div>
+    </li><li>
+      <div>5 robot demos + 195 exoskeleton demos</div>
+      <div class="bar-line">
+        <span class="visually-hidden">Seen garments</span>
+        <div class="rail" aria-hidden="true"><i style="width:80%"></i></div>
+        <strong>80%</strong>
+      </div><div class="bar-line">
+        <span class="visually-hidden">Unseen garments</span>
+        <div class="rail" aria-hidden="true"><i style="width:75%"></i></div>
+        <strong>75%</strong>
+      </div>
+    </li><li>
+      <div>200 robot demos</div>
+      <div class="bar-line">
+        <span class="visually-hidden">Seen garments</span>
+        <div class="rail" aria-hidden="true"><i style="width:80%"></i></div>
+        <strong>80%</strong>
+      </div><div class="bar-line">
+        <span class="visually-hidden">Unseen garments</span>
+        <div class="rail" aria-hidden="true"><i style="width:80%"></i></div>
+        <strong>80%</strong>
+      </div>
+    </li></ul>
+  </div>
+          <table id="result-table" aria-labelledby="result-title" hidden>
+            <thead><tr><th scope="colgroup" colspan="2">Training demonstrations</th><th scope="colgroup" colspan="2">Test garments</th></tr>
+            <tr><th scope="col">Robot</th><th scope="col">Exoskeleton</th><th scope="col">Seen</th><th scope="col">Unseen</th></tr></thead>
+            <tbody><tr><td>5</td><td>0</td><td>5%</td><td>5%</td></tr><tr><td>5</td><td>195</td><td>80%</td><td>75%</td></tr><tr><td>200</td><td>0</td><td>80%</td><td>80%</td></tr></tbody>
+          </table>
+          <a class="source" href="https://arxiv.org/pdf/2510.03022#page=8" target="_blank" rel="noopener noreferrer">HumanoidExo · Table 1, p. 8 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap project-footer">
+    <a href="./#projects"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>All projects</a>
+    <a href="assembly.html">Vision-guided assembly station<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <a href="#">Back to top<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </footer>
 </body>
 </html>

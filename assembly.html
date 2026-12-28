@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="assembly">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Vision-guided assembly station · Yizhe Sun</title>
-  <meta name="description" content="A two-station assembly machine, its STM32 controller and a visual walkthrough of the mechanism.">
+  <title>Vision-guided assembly station · Yizhe Sun (孙祎喆)</title>
+  <meta name="description" content="Yizhe Sun’s undergraduate robotics project at Tianjin University of Science and Technology. STM32 board design, embedded control and assembly demonstrations.">
+  <link rel="canonical" href="https://yizhesunai.github.io/assembly.html">
+  <link rel="alternate" hreflang="en" href="https://yizhesunai.github.io/assembly.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yizhesunai.github.io/assembly-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhesunai.github.io/assembly.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yizhe Sun">
+  <meta property="og:title" content="Vision-guided assembly station · Yizhe Sun (孙祎喆)">
+  <meta property="og:description" content="Yizhe Sun’s undergraduate robotics project at Tianjin University of Science and Technology. STM32 board design, embedded control and assembly demonstrations.">
+  <meta property="og:url" content="https://yizhesunai.github.io/assembly.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://yizhesunai.github.io/media/dac-team.jpg">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="sun.svg">
   <link rel="stylesheet" href="style.css">
@@ -14,6 +25,118 @@
   <script src="assembly.js" defer></script>
 </head>
 <body>
-  <noscript>请启用 JavaScript 以查看项目。 Please enable JavaScript to view this project.</noscript>
+  <header><div class="wrap bar">
+    <a class="brand" href="./"><img src="sun.svg" alt="">Yizhe Sun</a>
+    <a class="back" href="./#projects"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Projects</a>
+    <div class="tools">
+      <a class="language" href="assembly-zh.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>中文</a>
+      <button id="theme"></button>
+    </div>
+  </div></header>
+  <main class="wrap assembly">
+    <div class="project-title">
+      <div class="venue">Tianjin University of Science and Technology · 2022–23</div>
+      <h1>Vision-guided assembly station</h1>
+    </div>
+    <section id="prototype">
+      <div>
+        <video id="demo" src="media/dac-team.mp4" poster="media/dac-team.jpg" controls playsinline muted preload="metadata" aria-label="Vision-guided assembly station"></video>
+        <div class="chapters"><button data-time="0"><span>0:00</span>Hardware</button><button data-time="10"><span>0:10</span>Vision</button><button data-time="29"><span>0:29</span>Serial link</button><button data-time="47"><span>0:47</span>Assembly</button></div>
+      </div>
+      <div class="overview">
+        <p>Our team built a two-station assembly machine. The camera identifies a part in the tray, the desktop application sends a command, and the STM32 coordinates the slide and pneumatic cylinders to press the part into place.</p>
+        <h3>My role</h3>
+        <p>I helped model the parts and prepare machining drawings. I designed and soldered the STM32 control board, wrote the C firmware and tested each actuator before connecting the controller to our team’s vision software.</p>
+        <div class="jump-links">
+          <a class="action" href="#hardware">Hardware<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+          <a class="action" href="#software">Software<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+          <a class="action" href="#simulation">3D walkthrough<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="hardware">
+      <h2>Hardware</h2>
+      <h3>From CAD to a working machine</h3>
+      <p>I prepared the baseplate and workpiece drawings. On the assembled machine, a stepper motor drives the lead screw. When the slide reaches the limit switch, a pneumatic cylinder moves the rack and turns the tray over the fixture.</p>
+      <div class="exhibits mechanical"><figure><button type="button" data-image="0" aria-label="Enlarge · Mechanical design">
+    <img src="media/dac-design.jpg" alt="Mechanical design" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>Mechanical design</strong>CAD model of the slide, tray and press.</figcaption></figure><figure><button type="button" data-image="1" aria-label="Enlarge · Pneumatic assembly">
+    <img src="media/dac-prototype.jpg" alt="Pneumatic assembly" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>Pneumatic assembly</strong>The regulator, tubing and valves on the assembled base.</figcaption></figure><figure><button type="button" data-image="2" aria-label="Enlarge · Press in operation">
+    <img src="media/dac-press.jpg" alt="Press in operation" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>Press in operation</strong>The ram descends through the red tray after it flips.</figcaption></figure></div>
+      <h3>STM32 control board</h3>
+      <p>I drew the schematic, routed the PCB and soldered and tested the board. The first version used relays. In the revised design, four MOSFET outputs switch the pneumatic valves, while a separate driver controls the stepper motor.</p>
+      <div class="exhibits boards"><figure><button type="button" data-image="6" aria-label="Enlarge · Assembled board">
+    <img src="media/dac-board.jpg" alt="Assembled board" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>Assembled board</strong>The first revision with a stepper driver and relay outputs.</figcaption></figure><figure><button type="button" data-image="3" aria-label="Enlarge · Revised schematic">
+    <img src="media/dac-circuit.png" alt="Revised schematic" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>Revised schematic</strong>Power regulation, motor driver and four MOSFET outputs.</figcaption></figure><figure><button type="button" data-image="4" aria-label="Enlarge · PCB layout">
+    <img src="media/dac-pcb.png" alt="PCB layout" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>PCB layout</strong>Traces between the controller, driver and connectors.</figcaption></figure><figure><button type="button" data-image="5" aria-label="Enlarge · Board design">
+    <img src="media/dac-board-model.png" alt="Board design" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>Board design</strong>Component layout with the STM32 and four output channels.</figcaption></figure></div>
+    </section>
+    <section id="software">
+      <h2>Software</h2>
+      <h3>Vision and serial communication</h3>
+      <p>Our team built a PyQt interface for the camera and serial port. I wrote the controller-side serial code and tested it with the application. In this run the software identified the blue part, then sent the command to the board.</p>
+      <div class="software-grid">
+        <div class="exhibits screens"><figure><button type="button" data-image="7" aria-label="Enlarge · Camera and serial controls">
+    <img src="media/dac-ui.png" alt="Camera and serial controls" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>Camera and serial controls</strong>The operator can start detection and connect to the controller.</figcaption></figure><figure><button type="button" data-image="8" aria-label="Enlarge · Detection and transmission">
+    <img src="media/dac-detection.png" alt="Detection and transmission" loading="lazy"><span aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span>
+  </button><figcaption><strong>Detection and transmission</strong>The camera detects the blue part. The status line confirms that the software sent a signal.</figcaption></figure></div>
+        <div class="firmware"><h3>STM32 firmware</h3>
+          <div class="meta">STM32F103C8 · C · USART1 · 9600 baud</div>
+          <dl><div><dt><code>0x01</code>Home</dt><dd>Move to the forward limit, then return to the home switch.</dd></div><div><dt><code>0x02</code>Stop feed</dt><dd>Disable the stepper pulse output.</dd></div><div><dt><code>0x03</code>Assemble</dt><dd>Feed to the limit, flip the tray, press, retract and rotate the fixture.</dd></div></dl>
+          <details>
+            <summary>View firmware excerpt</summary>
+            <pre lang="en">PWM_OFF();
+qigang_state(ZHIXIAN,ON);
+Delay_s(3);
+qigang_state(CHONGYA,ON);
+Delay_s(3);
+qigang_state(CHONGYA,OFF);
+Delay_s(1);
+qigang_state(ZHIXIAN,OFF);
+Delay_s(1);
+qigang_state(XUANZHUAN,ON);
+Delay_s(3);
+qigang_state(XUANZHUAN,OFF);</pre>
+            <small>From task() in qigang.c. The delays set the intervals between valve commands.</small>
+          </details>
+        </div>
+      </div>
+      <div class="jump-links evidence">
+        <button class="action" data-seek="29"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg> 0:29 · See the command sent</button>
+        <button class="action" data-seek="47"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg> 0:47 · Watch the hardware respond</button>
+      </div>
+    </section>
+    <section id="simulation">
+  <h2>The assembly sequence</h2>
+  <p>Follow the blue part as the tray flips it into position and the ram presses it into the fixture. Rotate the model or select a stage to see the motion from a different angle.</p>
+  <p class="visual-note">The footage is from the original course project. The 3D views were added later to illustrate motion that is hard to see on camera. Dimensions and timing are approximate.</p>
+  <div class="sim-toolbar">
+    <div role="group" aria-label="Assembly views"><button data-mode="0" aria-pressed="false">Side-by-side video</button><button data-mode="1" aria-pressed="false">3D walkthrough</button></div>
+    <a id="open-lab" target="_blank" rel="noopener noreferrer">Open full view ↗</a>
+  </div>
+  <div id="sim-frames"></div>
+</section>
+  </main>
+  <dialog id="gallery" aria-labelledby="image-name">
+    <div class="dialog-head"><h3 id="image-name"></h3><span id="image-index"></span><button id="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+    <img id="large-image" alt="">
+    <div class="gallery-controls">
+      <button id="previous" aria-label="Previous image"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+      <p id="image-caption" aria-live="polite"></p>
+      <button id="next" aria-label="Next image"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </dialog>
+  <footer class="wrap project-footer">
+    <a href="./#projects"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>All projects</a>
+    <a href="humanoidexo.html">HumanoidExo<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <a href="#">Back to top<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </footer>
 </body>
 </html>

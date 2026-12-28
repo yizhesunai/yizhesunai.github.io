@@ -1,5 +1,5 @@
-const cv = options.has('cv');
-const url = (chinese, resume = false) => 'index.html?lang=' + (chinese ? 'zh' : 'en') + (resume ? '&cv' : '');
+const cv = staticPage ? staticPage==='cv' : options.has('cv');
+const url = (chinese, resume = false) => pageUrl(resume?'cv':'index',chinese);
 const labels = {about:t('About','关于我'), publications:t('Publications','论文'), projects:t('Projects','项目'), experience:t('Experience','经历')};
 const team = t('Team demo','团队演示');
 const interactions = key => `<button class="thumb" data-video="${key}" aria-haspopup="dialog" aria-label="${t('Watch','播放')} ${clips[key][0]}">
@@ -19,7 +19,7 @@ const hero = `<section id="about">
   </div>
   <div class="showcase" role="group" aria-label="${t('Featured videos','精选视频')}">
     <button class="cover" aria-haspopup="dialog">
-      <img alt="" fetchpriority="high">
+      <img src="media/${featured[0]}.jpg" alt="${clips[featured[0]][0]}" fetchpriority="high">
       <video class="teaser" preload="none" playsinline muted aria-hidden="true"></video>
       <span class="overlay">
         <span class="play">${icon('play')}</span>
@@ -92,8 +92,8 @@ const resume = `<div class="cv-head">
   <h2>${labels.projects}</h2>${projects.map(p=>`<article><b>${p.name}</b><p>${p.text}</p></article>`).join('')}`;
 
 document.documentElement.lang = zh ? 'zh-CN' : 'en';
-document.title = (cv ? t('CV','简历') : t('Robotics','机器人研究')) + ' · Yizhe Sun 孙祎喆';
-document.body.innerHTML = `
+if(!staticPage)document.title = (cv ? t('CV','简历') : t('Robotics','机器人研究')) + ' · Yizhe Sun 孙祎喆';
+if(!document.body.querySelector('main'))document.body.innerHTML = `
   <header><div class="wrap bar">
     <a class="brand" href="${cv?url(zh):'#about'}"><img src="sun.svg" width="35" height="35" alt="">Yizhe Sun</a>
     ${cv?`<button id="print">${t('Print / Save PDF','打印 / 保存 PDF')}</button>`:`<nav id="sections" aria-label="${t('Page sections','页面导航')}">${nav}</nav>`}
@@ -232,6 +232,7 @@ function setupHome(){
     slide=(slide+step+featured.length)%featured.length;
     const key=featured[slide];
     $('.cover img').src='media/'+key+'.jpg';
+    $('.cover img').alt=clips[key][0];
     $('.caption').innerHTML=`${clips[key][0]}<small>HumanoidExo · ${team}<span class="duration"> · ${clips[key][1]}</span></small>`;
     $$('.frames i').forEach((item,i)=>item.classList.toggle('selected',slide===i));
     cover.setAttribute('aria-label',t('Play','播放')+' '+clips[key][0]+', '+(slide+1)+' / '+featured.length);

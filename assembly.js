@@ -55,7 +55,7 @@ function setupSimulation(){
 }
 
 const project=projects.find(p=>p.video==='dac');
-const home='index.html?lang='+t('en','zh')+'#projects';
+const home=pageUrl('index')+'#projects';
 const chapters=[
   [0,t('Hardware','样机')],[10,t('Vision','视觉识别')],
   [29,t('Serial link','串口通信')],[47,t('Assembly','送料与压装')]
@@ -83,9 +83,9 @@ const commands=[
   ['03',t('Assemble','装配'),t('Feed to the limit, flip the tray, press, retract and rotate the fixture.','送料至限位，依次执行翻转、下压、回撤和换位。')]
 ];
 document.documentElement.lang=zh?'zh-CN':'en';
-document.title=project.name+' · Yizhe Sun';
-document.body.innerHTML=`
-  ${projectHeader(home,'assembly.html?lang='+t('zh','en'))}
+if(!staticPage)document.title=project.name+' · Yizhe Sun';
+if(!document.body.querySelector('main'))document.body.innerHTML=`
+  ${projectHeader(home,pageUrl('assembly',!zh))}
   <main class="wrap assembly">
     <div class="project-title">
       <div class="venue">${t('Tianjin University of Science and Technology · 2022–23','天津科技大学 · 设计与建造 · 2022–23')}</div>

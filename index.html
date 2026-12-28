@@ -1,10 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="index">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Yizhe Sun · 孙祎喆 — Robotics</title>
-  <meta name="description" content="Yizhe Sun's research in robotics, whole-body humanoid manipulation, dexterous hands and teleoperation.">
+  <title>Yizhe Sun (孙祎喆) | Robotics &amp; Dexterous Manipulation</title>
+  <meta name="description" content="Yizhe Sun (孙祎喆) is an algorithm engineer at Current Robotics working on dexterous manipulation and humanoid teleoperation. Publications, HumanoidExo demos and CV.">
+  <link rel="canonical" href="https://yizhesunai.github.io/">
+  <link rel="alternate" hreflang="en" href="https://yizhesunai.github.io/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://yizhesunai.github.io/zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://yizhesunai.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Yizhe Sun">
+  <meta property="og:title" content="Yizhe Sun (孙祎喆) | Robotics &amp; Dexterous Manipulation">
+  <meta property="og:description" content="Yizhe Sun (孙祎喆) is an algorithm engineer at Current Robotics working on dexterous manipulation and humanoid teleoperation. Publications, HumanoidExo demos and CV.">
+  <meta property="og:url" content="https://yizhesunai.github.io/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://yizhesunai.github.io/media/20.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://yizhesunai.github.io/#website","url":"https://yizhesunai.github.io/","name":"Yizhe Sun","alternateName":"孙祎喆","inLanguage":["en","zh-Hans"]},{"@type":"ProfilePage","@id":"https://yizhesunai.github.io/#profile","url":"https://yizhesunai.github.io/","name":"Yizhe Sun (孙祎喆) | Robotics & Dexterous Manipulation","description":"Yizhe Sun (孙祎喆) is an algorithm engineer at Current Robotics working on dexterous manipulation and humanoid teleoperation. Publications, HumanoidExo demos and CV.","inLanguage":"en","isPartOf":{"@id":"https://yizhesunai.github.io/#website"},"mainEntity":{"@type":"Person","@id":"https://yizhesunai.github.io/#person","name":"Yizhe Sun","alternateName":"孙祎喆","url":"https://yizhesunai.github.io/","sameAs":["https://github.com/yizhesunai"],"jobTitle":"Algorithm Engineer","worksFor":{"@type":"Organization","name":"Current Robotics"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Tianjin University of Science and Technology","alternateName":"天津科技大学"},"knowsAbout":["Robot learning","Dexterous manipulation","Whole-body humanoid teleoperation"]}}]}</script>
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="sun.svg">
   <link rel="stylesheet" href="style.css">
@@ -13,6 +25,95 @@
   <script src="site.js" defer></script>
 </head>
 <body>
-  <noscript>请启用 JavaScript 以查看本地主页。 Please enable JavaScript to view this page.</noscript>
+  <header><div class="wrap bar">
+    <a class="brand" href="#about"><img src="sun.svg" width="35" height="35" alt="">Yizhe Sun</a>
+    <nav id="sections" aria-label="Page sections"><a href="#about">About</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#experience">Experience</a></nav>
+    <div class="tools">
+      <a class="language" href="zh.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>中文</a>
+      <button id="theme"></button>
+      <button id="menu" aria-controls="sections" aria-label="Menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div></header>
+  <main class="wrap home"><section id="about">
+  <div class="introduction">
+    <h1>Yizhe Sun <span lang="zh-CN">孙祎喆</span></h1>
+    <div class="position">Algorithm Engineer at <a href="#experience">Current Robotics</a></div>
+    <p>I study how humanoid robots learn from human demonstrations. My work focuses on dexterous manipulation, from tracking finger motion to testing grasps on real robots.</p><p>At the Midea Group AI Research Institute, I worked on whole-body teleoperation and co-authored <a href="humanoidexo.html">HumanoidExo</a>.</p>
+    <div class="contacts">
+      <a href="mailto:suzhelearning@outlook.com" title="suzhelearning@outlook.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+      <a href="https://github.com/yizhesunai" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .7A11.6 11.6 0 0 0 8.34 23.3c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.83 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.07.75.82 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a>
+      <a href="cv.html" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M8.5 12h7m-7 4h5"/></svg>CV</a>
+    </div>
+  </div>
+  <div class="showcase" role="group" aria-label="Featured videos">
+    <button class="cover" aria-haspopup="dialog">
+      <img src="media/20.jpg" alt="Bimanual T-shirt folding" fetchpriority="high">
+      <video class="teaser" preload="none" playsinline muted aria-hidden="true"></video>
+      <span class="overlay">
+        <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg></span>
+        <span class="caption" aria-live="polite" aria-atomic="true"></span>
+      </span>
+    </button>
+    <div class="frames" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="switch">
+      <button aria-label="Previous video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+      <button aria-label="Next video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+  <section id="publications"><h2>Publications</h2><article id="humanoidexo" class="paper">
+    <button class="thumb" data-video="17" aria-haspopup="dialog" aria-label="Watch Loading a washing machine">
+    <img src="media/17.jpg" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg>0:38</span></button>
+    <div>
+      <div class="venue">ICRA 2026</div>
+      <h3><a href="https://arxiv.org/abs/2510.03022" target="_blank" rel="noopener noreferrer">HumanoidExo: Scalable Whole-Body Humanoid Manipulation via Wearable Exoskeleton</a></h3>
+      <p class="authors">Rui&nbsp;Zhong<sup>*</sup>, <strong>Yizhe&nbsp;Sun</strong>, Junjie&nbsp;Wen, Jinming&nbsp;Li, Chuang&nbsp;Cheng, Wei&nbsp;Dai, Zhiwen&nbsp;Zeng, Huimin&nbsp;Lu, Yichen&nbsp;Zhu<sup>*</sup>, Yi&nbsp;Xu <span class="note">* Equal contribution</span></p>
+      <div class="links">
+        <a href="https://arxiv.org/abs/2510.03022" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7l-5-5v5h5M8.5 12h7m-7 4h5"/></svg>Paper</a>
+        <a href="https://humanoid-exo.github.io/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>Project page</a>
+        <button data-bib="0" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7a2 2 0 0 0-2 2v5l-2 2 2 2v5a2 2 0 0 0 2 2h2m6-18h2a2 2 0 0 1 2 2v5l2 2-2 2v5a2 2 0 0 1-2 2h-2"/></svg>BibTeX</button>
+        <button aria-controls="humanoidexo-summary" aria-expanded="false">Summary<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <p hidden id="humanoidexo-summary" class="summary">We collected whole-body demonstrations with a wearable exoskeleton. In the laundry task, adding 195 exoskeleton demonstrations to five robot demonstrations raised success from 5% to 80% on familiar garments and from 5% to 75% on unseen garments.</p>
+    </div>
+  </article></section>
+  <section id="projects"><h2>Projects</h2><div class="projects"><article>
+  <button class="thumb" data-video="09" aria-haspopup="dialog" aria-label="Watch Picking up an unfamiliar bottle">
+    <img src="media/09.jpg" alt=""><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg>0:08</span></button>
+  <h3><a href="humanoidexo.html">HumanoidExo</a></h3><div class="meta">Midea Group AI Research Institute · 2025</div>
+  <p>We used a wearable exoskeleton to teach humanoid robots whole-body tasks. I built the G1 teleoperation system and deployed a policy for loading laundry.</p>
+  <div class="project-actions">
+    <a class="action" href="humanoidexo.html">View project <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+</article><article>
+  <div class="thumb sim-preview">
+    <a href="assembly.html#simulation" aria-label="Open the interactive assembly walkthrough">
+      <video id="assembly-loop" poster="media/dac-sim.jpg" preload="none" muted playsinline loop aria-hidden="true">
+        <source src="media/dac-sim.webm" type="video/webm">
+      </video>
+    </a>
+    <button id="assembly-toggle" aria-controls="assembly-loop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19 12Z" fill="currentColor" stroke-width="2"/></svg>3D demo</button>
+  </div>
+  <h3><a href="assembly.html">Vision-guided assembly station</a></h3><div class="meta">TUST · Design and Construction · 2022–23</div>
+  <p>Our two-station prototype sorts parts by pattern and color before pressing them into place. I designed the STM32 board and wrote the firmware that controls the slide and pneumatic cylinders.</p>
+  <div class="project-actions">
+    <a class="action" href="assembly.html">View project <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+</article></div></section>
+  <section id="experience"><h2>Experience & Education</h2><article>
+  <div class="date">Feb 2026 – Present</div><div><h3>Current Robotics</h3><div class="role">Algorithm Engineer</div><p>I develop methods for mapping human hand motion to robot hands and evaluate grasps in simulation and on physical hardware.</p></div>
+</article><article>
+  <div class="date">Mar 2025 – Jan 2026</div><div><h3>Midea Group AI Research Institute</h3><div class="role">Algorithm Engineer, Embodied AI</div><p>I joined as an intern and moved into a full-time role in July 2025. My work spanned robot teleoperation, imitation learning and real-world deployment.</p></div>
+</article><article>
+  <div class="date">Sep 2021 – Jun 2025</div><div><h3>Tianjin University of Science and Technology</h3><div class="role">Bachelor’s degree in Artificial Intelligence</div></div>
+</article></section></main>
+  <footer class="wrap"><span>© 2026 Yizhe Sun</span>
+    <div class="address"><a href="mailto:suzhelearning@outlook.com">suzhelearning@outlook.com</a><button id="copy-email" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg></button><span role="status"></span></div>
+    <a href="#">Back to top<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="modal-title">
+    <div class="dialog-head"><h3 id="modal-title"></h3><button id="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+    <div id="panel"></div>
+  </dialog>
 </body>
 </html>
