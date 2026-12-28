@@ -11,6 +11,7 @@ header{border-bottom:1px solid var(--rule)}
 header .wrap,header a,.title,.tabs,.top,.row,#phases,footer,#play{display:flex;align-items:center}
 header .wrap{gap:26px;height:72px;font-size:15px;font-weight:500}
 #home{font:bold 23px Georgia,serif;letter-spacing:-.9px;gap:10px;margin-right:auto}
+header a{white-space:nowrap}
 #lang{border-left:1px solid var(--rule);padding-left:24px}
 .title,.top,footer{justify-content:space-between}
 .title{margin:36px 0 25px;gap:20px}
@@ -83,10 +84,10 @@ footer{font-size:14px;color:var(--dim);padding:23px 0}
 }
 @media(max-width:710px){
  .wrap{width:94%}
- header .wrap{height:54px;gap:12px;font-size:13px}
+ header .wrap{height:54px;gap:8px;font-size:13px}
  #home{font-size:18px;gap:5px}
- #home img{width:26px}
- #lang{padding-left:12px}
+ #home img{width:42px;height:42px}
+ #lang{padding-left:8px}
  .space{grid-template-columns:1fr}
  .title{margin:14px auto;gap:10px}
  .title b{font-size:11px}

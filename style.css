@@ -47,8 +47,9 @@ header {position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line);back
 .bar,.brand,nav,.tools,.tools>*,.contacts,.contacts a,.links,.links>*,.action,footer,footer a,.dialog-head,#close {display:flex;align-items:center}
 .bar {height:var(--bar);gap:28px}
 .brand {margin-right:auto;gap:10px;font:610 27px/1 var(--serif);letter-spacing:-.85px;white-space:nowrap;padding-top:5px}
-.brand img {width:35px;height:35px;position:relative;top:-3px;transition:transform .55s cubic-bezier(.22,.68,.22,1)}
-.brand:hover img {transform:rotate(40deg)}
+.brand img {width:53px;height:53px;flex:none;position:relative;top:-3px;transition:transform .24s ease}
+.brand:hover img {transform:scale(1.055)}
+.dark .brand img {filter:brightness(1.35)}
 nav {gap:32px}
 nav a,.tools,#print {font-weight:550;font-size:15px}
 nav a {position:relative;color:var(--body);line-height:42px}
@@ -231,7 +232,7 @@ html:lang(zh-CN) h2 {letter-spacing:0;font:600 30px/1.32 var(--sans)}
 @media(max-width:640px){
   .bar {gap:13px}
   .brand {font-size:21px;gap:7px}
-  .brand img {width:30px;height:30px}
+  .brand img {width:46px;height:46px}
   header .bar .tools {gap:0}
   .language svg {display:none}
   h1 {font-size:clamp(49px,14.7vw,74px);letter-spacing:-2px}

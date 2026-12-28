@@ -95,7 +95,7 @@ document.documentElement.lang = zh ? 'zh-CN' : 'en';
 if(!staticPage)document.title = (cv ? t('CV','简历') : t('Robotics','机器人研究')) + ' · Yizhe Sun 孙祎喆';
 if(!document.body.querySelector('main'))document.body.innerHTML = `
   <header><div class="wrap bar">
-    <a class="brand" href="${cv?url(zh):'#about'}"><img src="sun.svg" width="35" height="35" alt="">Yizhe Sun</a>
+    <a class="brand" href="${cv?url(zh):'#about'}"><img src="sun.svg?v=yizhe" width="53" height="53" alt="">Yizhe Sun</a>
     ${cv?`<button id="print">${t('Print / Save PDF','打印 / 保存 PDF')}</button>`:`<nav id="sections" aria-label="${t('Page sections','页面导航')}">${nav}</nav>`}
     <div class="tools">
       <a class="language" href="${url(!zh,cv)}">${icon('globe')}${t('中文','EN')}</a>

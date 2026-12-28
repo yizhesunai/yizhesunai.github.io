@@ -88,7 +88,7 @@ figcaption strong {display:block;color:var(--text);margin-bottom:3px;font-size:1
   .bar {gap:16px}
   .bar .tools {gap:12px}
   .bar .brand {font-size:18px;gap:5px}
-  .bar .brand img {width:25px;height:25px}
+  .bar .brand img {width:44px;height:44px}
 }
 #simulation h2 {margin-bottom:16px}
 #simulation>p {max-width:830px}

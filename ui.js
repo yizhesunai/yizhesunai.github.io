@@ -26,7 +26,7 @@ const external = 'target="_blank" rel="noopener noreferrer"';
 // Use the same navigation and page chrome on both project pages.
 function projectHeader(home,language){
   return `<header><div class="wrap bar">
-    <a class="brand" href="${pageUrl('index')}"><img src="sun.svg" alt="">Yizhe Sun</a>
+    <a class="brand" href="${pageUrl('index')}"><img src="sun.svg?v=yizhe" alt="">Yizhe Sun</a>
     <a class="back" href="${home}">${icon('left')}${t('Projects','返回项目')}</a>
     <div class="tools">
       <a class="language" href="${language}">${icon('globe')}${t('中文','EN')}</a>

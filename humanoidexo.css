@@ -89,7 +89,7 @@ tbody tr:nth-child(2) {font-weight:600;color:var(--accent)}
   .bar {gap:16px}
   .bar .tools {gap:12px}
   .bar .brand {font-size:18px;gap:5px}
-  .bar .brand img {width:25px;height:25px}
+  .bar .brand img {width:44px;height:44px}
   .title-line {align-items:start;flex-direction:column;gap:4px}
   .project-title .venue {font-size:13px;letter-spacing:0}
   .title-line h1,:lang(zh-CN) .title-line h1 {font-size:clamp(39px,10vw,50px);letter-spacing:-1.9px}
