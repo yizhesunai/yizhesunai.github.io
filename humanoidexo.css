@@ -1,0 +1,112 @@
+.back,.title-line,.caption,.more summary {display:flex;align-items:center}
+.back {gap:5px;font-size:15px;font-weight:500}
+.project-title {padding:49px 0 36px}
+.project-title .venue {margin:0 0 10px}
+.title-line,.caption {justify-content:space-between;gap:10px}
+.title-line h1,:lang(zh-CN) .title-line h1 {font:470 clamp(44px,5vw,67px)/1.1 var(--serif);letter-spacing:-2px}
+.title-line .links {margin:8px 0 0}
+.project-title p {font-size:18px;line-height:1.65;max-width:870px;margin-top:12px;text-wrap:balance}
+.story {display:grid;grid-template-columns:1.16fr 1fr;align-items:start;column-gap:5%;padding-bottom:64px}
+.contributions {grid-column:2;grid-row:1}
+.gallery {grid-column:1;grid-row:1;min-width:0}
+#player {width:100%;aspect-ratio:16/9;display:block;background:#161714;object-fit:contain;border-radius:12px}
+.caption {font-size:14px;line-height:1.45;color:var(--muted);margin:12px 0 18px}
+.caption strong {font-weight:500;color:var(--text)}
+.caption a {white-space:nowrap;font-size:13px}
+.strip,.extra {display:grid;gap:12px}
+.strip {grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip button,.extra button {font-size:14px;line-height:1.35;text-align:left;color:var(--body)}
+.strip button {display:flex;flex-direction:column;gap:7px}
+.gallery button:hover,.gallery button[aria-pressed=true] {color:var(--accent)}
+.gallery img {border-radius:6px;aspect-ratio:16/9;transition:filter .2s}
+.gallery button:hover img {filter:brightness(1.09)}
+.gallery [aria-pressed=true] img {outline:2px solid var(--accent);outline-offset:2px}
+.more {margin-top:16px;border-top:1px solid var(--line)}
+.more summary {cursor:pointer;width:fit-content;gap:5px;list-style:none;color:var(--accent);font-size:14px;font-weight:600;padding-top:12px}
+.more summary::-webkit-details-marker {display:none}
+.more summary svg {width:16px}
+.more[open] svg {transform:rotate(180deg)}
+.extra {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.extra button {display:flex;align-items:center;gap:10px}
+.extra img {width:34%}
+.contributions h2,:lang(zh-CN) .contributions h2 {font-size:32px;margin:0 0 22px}
+.contributions ol {padding:0;margin:0;list-style:none;counter-reset:contribution}
+.contributions li {padding-left:37px;position:relative;counter-increment:contribution}
+.contributions li:before {content:counter(contribution,decimal-leading-zero);position:absolute;top:1px;left:0;font:600 14px/1.6 var(--sans);font-variant-numeric:tabular-nums;color:var(--accent)}
+.contributions li+li {margin-top:19px}
+.exo h3 {font-size:19px}
+.contributions p {margin-top:6px;line-height:1.62}
+.results {display:grid;grid-template-columns:1fr 1.08fr;gap:6%;align-items:start}
+.observation p {margin:10px 0 14px}
+#recovery {text-align:left}
+.evidence {min-width:0;--seen:#2a6b5d;--novel:#d45c29}
+.dark .evidence {--seen:#76c2ad;--novel:#ff986b}
+.result-head {display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:17px;flex-wrap:wrap}
+.result-head h3 {font-size:18px}
+.result-head [role=group] {display:flex;align-items:center;padding:3px;gap:2px;background:var(--subtle);border-radius:8px}
+.result-head button {border-radius:5px;padding:6px 12px;font-size:14px;font-weight:550;color:var(--muted)}
+.result-head button[aria-pressed=true] {color:var(--text);background:var(--panel);box-shadow:0 1px 3px #0001}
+.result-head button:hover {color:var(--accent)}
+.legend,.legend span,.bar-line {display:flex;align-items:center}
+.legend {gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.legend span {gap:7px}
+.legend span:before {content:"";height:9px;width:9px;border-radius:2px;background:var(--seen)}
+.legend span+span:before {background:var(--novel)}
+#result-chart ul {padding:0;margin:16px 0 0;list-style:none;font-size:15px;font-weight:550}
+#result-chart li+li {margin-top:12px}
+.bar-line {gap:8px;line-height:1.38}
+.bar-line strong {width:39px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.rail {flex:1;background:var(--subtle);border-radius:3px;overflow:hidden}
+.rail i {height:8px;display:block;background:var(--seen);border-radius:3px}
+.bar-line+.bar-line .rail i {background:var(--novel)}
+.visually-hidden {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+table {width:100%;border-collapse:collapse;font-size:16px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}
+
+th,td {border-bottom:1px solid var(--line);padding:10px 6px}
+th {font-size:14px;font-weight:500}
+thead tr:first-child {background:var(--subtle)}
+thead tr:first-child th+th,thead tr:nth-child(2) th:nth-child(3),td:nth-child(3) {border-left:1px solid var(--line)}
+tbody tr:nth-child(2) {font-weight:600;color:var(--accent)}
+.source {display:inline-block;color:var(--muted);font-size:14px;margin-top:10px}
+@media(max-width:1080px){
+  .story,.results {column-gap:4%;grid-template-columns:1fr 1fr}
+  .contributions p {font-size:15px}
+  .extra button {font-size:13px}
+}
+@media(max-width:860px){
+  .project-title {padding:34px 0 28px}
+  .project-title p {font-size:16px}
+  .story,.results {grid-template-columns:1fr;gap:32px}
+  .story {padding-bottom:49px}
+  .contributions,.gallery {grid-column:auto;grid-row:auto}
+  .contributions h2,:lang(zh-CN) .contributions h2 {font-size:27px;margin-bottom:16px}
+  .contributions p {font-size:16px}
+  .contributions li {padding-left:30px}
+  .contributions li+li {margin-top:16px}
+}
+@media(max-width:640px){
+  .back {font-size:13px}
+  .bar {gap:16px}
+  .bar .tools {gap:12px}
+  .bar .brand {font-size:18px;gap:5px}
+  .bar .brand img {width:25px;height:25px}
+  .title-line {align-items:start;flex-direction:column;gap:4px}
+  .project-title .venue {font-size:13px;letter-spacing:0}
+  .title-line h1,:lang(zh-CN) .title-line h1 {font-size:clamp(39px,10vw,50px);letter-spacing:-1.9px}
+  .exo h3 {font-size:18px}
+  .contributions p {font-size:15px}
+  .caption {font-size:13px}
+  .strip {gap:8px}
+  .strip button {font-size:12px}
+  .extra {grid-template-columns:1fr}
+  .extra img {width:88px}
+  th,td {padding:10px 3px}
+  th {font-size:12px}
+  table {font-size:14px}
+  .legend {font-size:13px;gap:12px}
+  .result-head button {padding:8px 12px}
+}
+@media print{
+  .result-head [role=group],#result-chart {display:none}
+  #result-table {display:table}
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MuJoCo · DAC</title><link rel="stylesheet" href="lab.css"><link rel="icon" href="../sun.svg">
+<style>
+.space{grid-template-columns:1.5fr 1fr}.stage{height:clamp(390px,34vw,540px)}
+#report{padding:20px 24px;display:flex;flex-direction:column;justify-content:space-evenly;gap:12px}
+#result{font-size:21px;font-weight:600;color:#266257}
+#report p{margin:0;color:var(--dim);font-size:15px}
+.stat{display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:8px}
+.stat output{font-size:19px}
+#chart{width:100%;height:110px;background:#f8f7f4;border-radius:6px;cursor:crosshair}
+#report small,main>p{color:var(--dim);font-size:14px}
+#report b{font-weight:600;font-size:14px}
+#phases button{white-space:nowrap}
+#chart polyline{fill:none;stroke:#bf5125;stroke-width:2;vector-effect:non-scaling-stroke}
+@media(max-width:900px){.space{grid-template-columns:1fr}.stage{height:clamp(260px,58vw,400px)}#report{padding:15px 18px;gap:8px}#chart{height:68px}#phases{flex-wrap:wrap}#phases button{min-width:28%}.tabs button{padding:6px 9px}.title{margin:15px 0}}
+</style>
+<link rel="stylesheet" href="embed.css"><script defer src="embed.js"></script>
+<script src="three.min.js" defer></script><script src="runs.js" defer></script><script src="physics.js" defer></script>
+</head>
+<body class="physics">
+<header><div class="wrap"><a id="home"><img src="../sun.svg" width="32" alt="">Yizhe Sun</a><a id="back"></a><a id="lang"></a></div></header>
+<main class="wrap">
+<div class="title"><div><b>DAC &nbsp; / &nbsp; MuJoCo</b><h1></h1></div><div class="tabs"></div></div>
+<div class="space">
+ <section><div class="top"><h2 id="heading"></h2><select id="view"></select></div>
+ <div class="stage"><canvas></canvas><div class="zoom"><button id="plus">+</button><button id="minus">−</button><button id="reset">↺</button></div><div id="tip"></div></div></section>
+ <section id="report"><div id="result"></div><p id="desc"></p>
+ <div class="stat"><span></span><output id="seat"></output></div>
+ <div class="stat"><span></span><output id="delta"></output></div>
+ <div class="stat"><span></span><output id="force"></output></div>
+ <svg id="chart" viewBox="0 0 600 120" preserveAspectRatio="none"><path d="M0 30H600M0 60H600M0 90H600" stroke="#deddd7"/><polyline/><path id="marker" d="M0 0V120" stroke="#24453d" stroke-width="2"/></svg>
+ <small id="legend"></small></section>
+</div>
+<section class="transport"><div class="row">
+<button id="play">▶</button><button id="prev">❮</button><button id="next">❯</button>
+<output id="time"></output><input type="range" min="0" step="1" id="scrub">
+<select id="speed"><option>0.1×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select>
+<button id="repeat">↻</button></div><div id="phases"></div></section>
+<p id="note"></p><details><summary></summary><div id="method"></div></details>
+<footer><span>© 2026 Yizhe Sun</span><a href="three.LICENSE.txt">Three.js · MIT</a></footer>
+</main>
+</body></html>

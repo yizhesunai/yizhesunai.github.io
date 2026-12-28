@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Real2Sim · Yizhe Sun</title>
+  <link rel="icon" href="../sun.svg">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="embed.css">
+  <script defer src="embed.js"></script>
+  <script defer src="three.min.js"></script>
+  <script defer src="tracks.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><a id="home"><img src="../sun.svg" width="32" height="32" alt=""> Yizhe Sun</a><a id="back"></a><a id="lang"></a></div></header>
+  <main class="wrap">
+    <div class="title"><div><b>REAL2SIM &nbsp; / &nbsp; DAC</b><h1></h1></div>
+      <div class="tabs"><button id="sync"></button><button id="trial"></button></div>
+    </div>
+    <div class="space">
+      <section class="simulation">
+        <div class="top"><h2 id="model"></h2><select id="view"></select></div>
+        <div class="stage">
+          <canvas></canvas>
+          <div class="zoom"><button id="plus">+</button><button id="minus">−</button><button id="reset">↺</button></div>
+          <div id="tip"></div>
+          <div id="error" hidden></div>
+        </div>
+      </section>
+      <section id="film">
+        <div class="top"><h2 id="footage"></h2><output id="stamp"></output></div>
+        <div class="stage"><video preload="auto" playsinline muted></video></div>
+      </section>
+      <section id="settings" hidden>
+        <div class="top"><h2 id="cycle"></h2><button id="defaults"></button></div>
+        <div id="tuners"></div>
+      </section>
+    </div>
+    <section class="transport">
+      <div class="row">
+        <button id="play"></button><button id="prev">❮</button><button id="next">❯</button>
+        <output id="time"></output>
+        <input id="scrub" type="range" min="0" max="288" step="1" value="0">
+        <select id="speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select>
+        <button id="repeat">↻</button>
+      </div>
+      <div id="phases"></div>
+    </section>
+    <div id="metrics"></div>
+    <details>
+      <summary></summary>
+      <div id="method"></div>
+    </details>
+    <footer><span>© 2026 Yizhe Sun</span><a href="three.LICENSE.txt">Three.js · MIT</a></footer>
+  </main>
+</body>
+</html>

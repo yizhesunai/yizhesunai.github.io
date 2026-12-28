@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48">
+  <defs><path id="r" d="M-1.65 -22.8h3.3L1.15 -8h-2.3Z"/></defs>
+  <g fill="#db5b27">
+    <use href="#r" transform="rotate(0)"/>
+    <use href="#r" transform="rotate(20)"/>
+    <use href="#r" transform="rotate(40)"/>
+    <use href="#r" transform="rotate(60)"/>
+    <use href="#r" transform="rotate(80)"/>
+    <use href="#r" transform="rotate(100)"/>
+    <use href="#r" transform="rotate(120)"/>
+    <use href="#r" transform="rotate(140)"/>
+    <use href="#r" transform="rotate(160)"/>
+    <use href="#r" transform="rotate(180)"/>
+    <use href="#r" transform="rotate(200)"/>
+    <use href="#r" transform="rotate(220)"/>
+    <use href="#r" transform="rotate(240)"/>
+    <use href="#r" transform="rotate(260)"/>
+    <use href="#r" transform="rotate(280)"/>
+    <use href="#r" transform="rotate(300)"/>
+    <use href="#r" transform="rotate(320)"/>
+    <use href="#r" transform="rotate(340)"/>
+  </g>
+</svg>

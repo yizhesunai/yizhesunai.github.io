@@ -1,0 +1,68 @@
+.embedded {overflow:hidden}
+.embedded body {background:transparent}
+.embedded main.wrap {width:100%;display:flow-root}
+.embedded header,.embedded footer,.embedded .title>div:first-child,.embedded body:not(.physics) .title {display:none}
+.embedded .title {margin:0 0 12px;display:block}
+.embedded .tabs {display:inline-flex;border:0;background:none;padding:0;gap:7px;flex-wrap:wrap}
+.embedded .tabs button {border:1px solid var(--rule);border-radius:20px;padding:6px 14px;font-size:14px}
+.embedded .tabs [aria-pressed=true] {border-color:transparent}
+.embedded .stage {height:clamp(300px,31vw,380px)}
+.embedded #tuners {height:clamp(300px,31vw,380px)}
+.embedded #report {padding:16px 20px;gap:8px}
+.embedded .top {height:44px}
+.embedded #chart {height:88px}
+.embedded .transport {margin-top:12px;padding:12px 16px}
+.embedded #phases {margin-top:10px}
+.embedded details {border-bottom:0;padding-bottom:4px}
+.embedded #metrics {padding:20px 0}
+.embedded .stage canvas {touch-action:pan-y}
+.embedded.dark {color-scheme:dark;--ink:#f7f5ee;--paper:#1c1e1d;--dim:#c6c7c1;--rule:#424744;--soft:#303532;--accent:#ff986b;--good:#90d5c0;--warn:#ffac83}
+.embedded.dark section,.embedded.dark select {background:#242724}
+.embedded.dark #play {background:#ba491e}
+.embedded.dark .tabs [aria-pressed=true] {background:#f7f5ee;color:#20201e}
+.embedded.dark .zoom {color:#20201e}
+.embedded.dark #phases button[aria-current=true] {background:#55362a;color:#ffba99}
+.embedded.dark #chart {background:#303633}
+.embedded.dark #chart path {stroke:#555c58}
+.embedded.dark #chart polyline {stroke:#ff986b}
+.embedded.dark #chart #marker {stroke:#b9e3d2}
+@media(max-width:900px){
+  .embedded .physics main {display:grid;grid-template-columns:100%;gap:12px}
+  .embedded .physics .space {display:contents}
+  .embedded .physics .title,.embedded .physics .transport,.embedded .physics main>p {margin:0}
+  .embedded .physics #report {grid-row:4}
+  .embedded .physics #chart {height:66px}
+  .embedded .physics .transport {grid-row:3}
+}
+@media(max-width:710px){
+  .embedded .stage {height:clamp(210px,63vw,300px)}
+  .embedded #film .stage {height:auto}
+  .embedded #tuners {height:248px}
+  .embedded .tabs {gap:4px;width:100%;justify-content:space-between}
+  .embedded .tabs button {font-size:12px;padding:6px 8px;flex:auto}
+  .embedded .transport {padding:10px}
+  .embedded .top {height:37px;padding:0 10px}
+  .embedded #report {padding:14px}
+  .embedded #result {font-size:18px}
+  .embedded .stat,.embedded #report p {font-size:14px}
+  .embedded .stat output {font-size:16px}
+  .embedded #tuners label {gap:4px;font-size:13px}
+  .embedded .row {gap:8px 3px}
+  .embedded #speed {font-size:12px}
+}
+.illustration .tabs,.illustration #report,.illustration #metrics,.illustration details,.illustration #note,
+.illustration.embedded .title,.illustration.embedded .view-note {display:none}
+.illustration .view-note {color:var(--dim);margin:0 0 20px}
+.illustration .physics .space {grid-template-columns:1fr}
+.illustration .physics .stage {height:clamp(320px,44vw,535px)}
+.illustration.embedded .physics main {display:block}
+.illustration.embedded .physics .transport {margin-top:12px}
+@media(max-width:710px){
+  .illustration .physics .stage {height:clamp(245px,69vw,370px)}
+}
+.video-only :is(#view,.zoom,#tip,#trial),
+.video-only .physics :is(.tabs,#report,.transport,#note,details){display:none}
+.video-only .physics .space {grid-template-columns:1fr}
+.video-only .preview-note {margin:0;padding:10px 16px;color:var(--dim);font-size:14px}
+.video-only :is(.simulation,.physics) .stage {height:auto;aspect-ratio:16/9}
+.video-only .stage img {display:block;width:100%}
