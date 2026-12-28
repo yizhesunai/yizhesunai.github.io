@@ -8,7 +8,10 @@ const authors = paper => paper.authors.map(name => (name === 'Yizhe Sun' ? '<str
 const nav = Object.entries(labels).map(([id,name]) => `<a href="#${id}">${name}</a>`).join('');
 const hero = `<section id="about">
   <div class="introduction">
-    <h1>${t('Yizhe Sun','孙祎喆')} <span lang="${t('zh-CN','en')}">${t('孙祎喆','Yizhe Sun')}</span></h1>
+    <div class="profile-name">
+      <img src="media/yizhe.png" width="80" height="80" alt="">
+      <h1>${t('Yizhe Sun','孙祎喆')} <span lang="${t('zh-CN','en')}">${t('孙祎喆','Yizhe Sun')}</span></h1>
+    </div>
     <div class="position">${profile.role} ${t('at','·')} <a href="#experience">${profile.company}</a></div>
     ${profile.bio.map(p=>'<p>'+p+'</p>').join('')}
     <div class="contacts">
