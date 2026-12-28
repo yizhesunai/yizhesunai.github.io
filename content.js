@@ -27,6 +27,7 @@ if (staticPage && (options.has('lang') || options.has('cv'))) {
 const profile = {
   email: 'yizhe.sun.ai@gmail.com',
   github: 'https://github.com/yizhesunai',
+  linkedin: 'https://www.linkedin.com/in/yizhe-undefined-4b319842b/',
   role: t('Algorithm Engineer', '算法工程师'),
   company: 'Current Robotics',
   bio: [

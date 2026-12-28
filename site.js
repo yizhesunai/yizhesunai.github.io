@@ -14,6 +14,7 @@ const hero = `<section id="about">
     <div class="contacts">
       <a href="mailto:${profile.email}" title="${profile.email}">${icon('mail')}${t('Email','邮箱')}</a>
       <a href="${profile.github}" ${external}>${icon('github')}GitHub</a>
+      <a href="${profile.linkedin}" ${external}>${icon('linkedin')}LinkedIn</a>
       <a href="${url(zh,true)}" ${external}>${icon('file')}${t('CV','简历')}</a>
     </div>
   </div>
@@ -81,7 +82,7 @@ const main = `${hero}
   <section id="experience"><h2>${t('Experience & Education','工作与教育经历')}</h2>${timeline}</section>`;
 const resume = `<div class="cv-head">
     <div><h1>Yizhe Sun <span>孙祎喆</span></h1>
-    <p>${profile.role} · ${profile.company}</p><a href="mailto:${profile.email}">${profile.email}</a> · <a href="${profile.github}">GitHub</a></div>
+    <p>${profile.role} · ${profile.company}</p><div class="cv-links"><a href="mailto:${profile.email}">${profile.email}</a><a href="${profile.github}" ${external}>GitHub</a><a href="${profile.linkedin}" ${external}>LinkedIn</a></div></div>
     <img src="media/yizhe.png" alt="Yizhe Sun" width="96" height="96">
   </div>
   <h2>${t('Research Interests','研究方向')}</h2>
