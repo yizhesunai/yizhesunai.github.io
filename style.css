@@ -49,7 +49,6 @@ header {position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line);back
 .brand {margin-right:auto;gap:10px;font:610 27px/1 var(--serif);letter-spacing:-.85px;white-space:nowrap;padding-top:5px}
 .brand img {width:53px;height:53px;flex:none;position:relative;top:-3px;transition:transform .24s ease}
 .brand:hover img {transform:scale(1.055)}
-.dark .brand img {filter:brightness(1.35)}
 nav {gap:32px}
 nav a,.tools,#print {font-weight:550;font-size:15px}
 nav a {position:relative;color:var(--body);line-height:42px}

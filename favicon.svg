@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="32" height="32" role="img" aria-label="Yizhe Sun">
+  <title>Yizhe Sun</title>
+  <g id="tab">
+    <g fill="#db5622">
+      <path transform="rotate(0)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(30)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(60)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(90)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(120)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(150)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(180)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(210)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(240)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(270)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(300)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+      <path transform="rotate(330)" d="M-4.9 -49H4.9L3.55 -32H-3.55Z"/>
+    <circle r="27"/>
+    </g>
+    <g fill="#fff"><path fill-rule="evenodd" d="M-18 -11 C-13 -20 -7 -17 -7 -10 C-7 1 -2 0 5 -15 L16 -18 L7 7 Q14 7 20 2 Q16 12 4 12 C-3 23 -18 21 -18 13 C-18 7 -11 4 -1 3 L0 0 C-6 6 -14 4 -14 -6 Q-14 -14 -18 -11Z M-2 7 C-12 8 -16 16 -10 16 Q-5 16 -2 7Z"/></g>
+  </g>
+</svg>
